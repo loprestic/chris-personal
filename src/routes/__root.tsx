@@ -16,6 +16,12 @@ export const Route = createRootRoute({
         content: "Personal site of Christopher LoPresti, computer engineer, Mount Jackson, Virginia.",
       },
       { name: "theme-color", content: "#12110e" },
+      { property: "og:title", content: APP_NAME },
+      { property: "og:image", content: "/og.jpg" },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
