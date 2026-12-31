@@ -2,7 +2,7 @@
 
 Personal site. Three pages: Home, About, and Contact.
 
-The contact page stores a note in the browser. It does not send mail.
+The contact page sends a note by email. Name and email are required. The only recipient is set on the server.
 
 ## Rebuild
 
