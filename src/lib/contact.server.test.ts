@@ -29,9 +29,13 @@ describe("contact submission", () => {
     const originalFetch = globalThis.fetch;
     const originalKey = process.env.RESEND_API_KEY;
     process.env.RESEND_API_KEY = "test-resend-key";
-    let payload: { to?: unknown; reply_to?: unknown } | undefined;
+    let payload: { from?: unknown; to?: unknown; reply_to?: unknown } | undefined;
     globalThis.fetch = (async (_url, init) => {
-      payload = JSON.parse(String(init?.body ?? "{}")) as { to?: unknown; reply_to?: unknown };
+      payload = JSON.parse(String(init?.body ?? "{}")) as {
+        from?: unknown;
+        to?: unknown;
+        reply_to?: unknown;
+      };
       return new Response(JSON.stringify({ id: "email_test" }), { status: 200 });
     }) as typeof fetch;
     try {
@@ -42,6 +46,7 @@ describe("contact submission", () => {
         to: "someone-else@example.com",
       });
       assert.deepEqual(result, { ok: true });
+      assert.equal(payload?.from, "Chris LoPresti Website <onboarding@resend.dev>");
       assert.deepEqual(payload?.to, ["chris.lopresti@gmail.com"]);
       assert.equal(payload?.reply_to, "ada@example.com");
     } finally {

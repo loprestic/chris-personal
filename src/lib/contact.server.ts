@@ -101,7 +101,7 @@ export async function handleContactSubmission(input: unknown): Promise<ContactSu
 
   const timestamp = new Date().toISOString();
   const { name, email, message } = parsed.data;
-  const from = env("CONTACT_FROM_EMAIL") ?? "Christopher LoPresti <beth.t@example.com>";
+  const from = env("CONTACT_FROM_EMAIL") ?? "Chris LoPresti Website <onboarding@resend.dev>";
   const subjectName = name.replaceAll(/[\r\n]+/g, " ").slice(0, 80);
 
   const text = [
